@@ -12,7 +12,7 @@ TEAL, GOLD, CLAY, BLUE = '#42666E', '#C5A653', '#AB674C', '#5478A3'
 COLORS = {'Elastic Net': TEAL, 'Recursive Elastic Net': TEAL, 'Seasonal Naive': GOLD, 'XGBoost': CLAY, 'XM': BLUE}
 @st.cache_data
 def load(name):
-    return pd.read_csv(ROOT / 'results' / (name + '.csv'), index_col=0)
+    return pd.read_csv(ROOT / (name + '.csv'), index_col=0)
 def plot(fig):
     fig.update_layout(template='plotly_white', margin=dict(l=20,r=20,t=55,b=20), legend_title_text='')
     st.plotly_chart(fig, use_container_width=True)
